@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModulPlaner Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+
+  <header class="page-header">
+    <p class="eyebrow">TU Berlin CSM</p>
+    <h1>ModulPlaner Explorer</h1>
+    <p class="subtitle">Search, filter, and inspect all modules stored in PostgreSQL.</p>
+  </header>
+
+  <main class="layout">
+    <aside id="filters-panel" class="filters-panel"></aside>
+    <section class="results-panel">
+      <h2 class="panel-title">Module Browser</h2>
+      <div id="stats-bar"></div>
+      <div id="module-list" class="module-list"></div>
+    </section>
+    <aside class="selected-panel">
+      <h2 class="panel-title">Selected Modules</h2>
+      <div id="selected-modules-root" class="selected-modules-root"></div>
+      <button id="open-study-plan-button" class="btn-primary" type="button">Open Study Plan</button>
+      <div class="plan-file-actions">
+        <button id="save-plan-button" class="btn-muted" type="button">Save Plan to File</button>
+        <button id="load-plan-button" class="btn-muted" type="button">Load Plan from File</button>
+        <input id="load-plan-input" type="file" accept="application/json" class="hidden-file-input" />
+      </div>
+    </aside>
+  </main>
+
+  <div id="study-plan-modal" class="study-plan-modal hidden" aria-hidden="true">
+    <div id="study-plan-modal-backdrop" class="study-plan-modal-backdrop"></div>
+    <section class="study-plan-modal-window" role="dialog" aria-modal="true" aria-label="Study plan">
+      <div class="study-plan-modal-header">
+        <h2>Study Plan</h2>
+        <button id="close-study-plan-button" class="btn-muted" type="button">Close</button>
+      </div>
+      <div id="study-plan-root" class="study-plan-root"></div>
+    </section>
+  </div>
+
+  <template id="loading-template">
+    <div class="loading">Loading modules...</div>
+  </template>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
